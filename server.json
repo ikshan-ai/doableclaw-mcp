@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ikshan-ai/doableclaw-mcp",
+  "title": "DoableClaw Research",
+  "description": "AI research on companies and industries — one MCP tool per research domain.",
+  "websiteUrl": "https://doableclaw.com",
+  "repository": {
+    "url": "https://github.com/ikshan-ai/doableclaw-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ikshan-be-prod-6gbup6suoq-el.a.run.app/mcp/research-v4",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token from your DoableClaw account (Account -> API Access -> Keys). Format: 'Bearer <token>'.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
