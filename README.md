@@ -49,29 +49,39 @@ structured research data, not a chat reply.
 
 ## Getting a token
 
-Token self-service is currently API-only — a dedicated account page is
-planned but not live yet.
+1. Sign in at [doableclaw.com](https://doableclaw.com), then go to
+   **Account → API Access** ([doableclaw.com/account/api-keys](https://doableclaw.com/account/api-keys)).
+2. Enter a label (e.g. "my laptop") and click **Create Key**. The plaintext
+   token is shown once — copy it immediately, it can't be retrieved again. It
+   looks like `dcresearch_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`.
+3. The same page shows your `mcp_research_api` credit balance and a **Buy
+   credits** button if you're out.
 
-1. Log into your DoableClaw account at [doableclaw.com](https://doableclaw.com)
-   and grab your session token: open devtools → Application → Local Storage →
-   `ikshan-auth-token`.
-2. Mint an MCP token with it:
+Revoke a key any time from the same page — an MCP client using a revoked key
+starts getting `401`s immediately.
 
-   ```bash
-   curl -s -X POST https://ikshan-be-prod-6gbup6suoq-el.a.run.app/api/v1/account/mcp/research-v4/tokens \
-     -H "Authorization: Bearer <your ikshan-auth-token value>" \
-     -H "Content-Type: application/json" \
-     -d '{"label": "my laptop"}'
-   ```
+Prefer the API directly (e.g. for scripting key rotation)? The page is a thin
+client over:
 
-   The response's `token` field is shown once — save it, it isn't retrievable
-   again. It looks like `dcresearch_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`.
-3. Make sure your account has credits for the `mcp_research_api` capability —
-   check `GET /api/v1/payments/entitlements` or wait for the credits-purchase page.
+```bash
+# List your keys
+curl -s https://ikshan-be-prod-6gbup6suoq-el.a.run.app/api/v1/account/mcp/research-v4/tokens \
+  -H "Authorization: Bearer <your doableclaw.com session token>"
 
-Revoke a token: `DELETE /api/v1/account/mcp/research-v4/tokens/{id}` (same
-bearer auth). List your tokens: `GET .../tokens`. Usage history:
-`GET /api/v1/account/mcp/research-v4/usage`.
+# Create one
+curl -s -X POST https://ikshan-be-prod-6gbup6suoq-el.a.run.app/api/v1/account/mcp/research-v4/tokens \
+  -H "Authorization: Bearer <your doableclaw.com session token>" \
+  -H "Content-Type: application/json" \
+  -d '{"label": "my laptop"}'
+
+# Revoke one
+curl -s -X DELETE https://ikshan-be-prod-6gbup6suoq-el.a.run.app/api/v1/account/mcp/research-v4/tokens/<id> \
+  -H "Authorization: Bearer <your doableclaw.com session token>"
+```
+
+The "session token" here is your doableclaw.com login JWT, not the
+`dcresearch_...` MCP key itself — these endpoints are how the account page
+manages MCP keys, not something an MCP client calls.
 
 ## Client setup
 
@@ -102,8 +112,8 @@ Restart your client fully after editing its config.
 Every call is metered against your DoableClaw account's credit balance for
 the `mcp_research_api` capability — the same credits system used for other
 paid features. A call that would exceed your balance is refused before any
-research runs (nothing is charged). Buying more credits currently goes
-through your DoableClaw account; a dedicated purchase page is planned.
+research runs (nothing is charged). Check your balance and buy more from
+**Account → API Access** on [doableclaw.com](https://doableclaw.com/account/api-keys).
 
 ## Status
 
