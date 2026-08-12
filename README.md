@@ -19,23 +19,24 @@ want. Every call costs credits from your DoableClaw account — see cost below.
 | Tool | What it researches | Credits |
 |---|---|---|
 | `deck` | Extract and verify claims from a pitch deck's text | 1 |
-| `financial` | Funding history, inferred financial metrics | 1 |
-| `market` | Market size/segments/regulatory factors — works company-scoped or industry-only | 2 |
-| `customer_voice` | Reviews, success stories, sentiment, pain points, ICP | 2 |
-| `brand_signal` | Media coverage, social presence, hiring signals, growth proxy | 2 |
-| `market_structure` | Market players, share, demand signals, value chain | 2 |
-| `global_benchmark` | Comparable companies in other markets, each profiled via nested research — cost varies a lot with how many analogs get found | 3 |
-| `identity` | Legal entity, licenses/registrations, operating footprint | 3 |
-| `technology` | Tech stack, AI/ML capabilities, infrastructure, patents, trademarks | 3 |
-| `product` | Products, pricing plans, product gaps | 3 |
+| `identity` | Legal entity, licenses/registrations, operating footprint | 2 |
+| `market` | Market size/segments/regulatory factors — works company-scoped or industry-only | 3 |
+| `brand_signal` | Media coverage, social presence, hiring signals, growth proxy | 3 |
+| `market_structure` | Market players, share, demand signals, value chain | 3 |
+| `technology` | Tech stack, AI/ML capabilities, infrastructure, patents, trademarks | 4 |
+| `product` | Products, pricing plans, product gaps | 4 |
 | `people` | Founders, leadership, headcount trend, key-person risk | 4 |
-| `competitive` | Competitors, competitive landscape — the most expensive tool by a wide margin, since profiling each competitor runs a full nested research pass | 8 |
+| `financial` | Funding history, inferred financial metrics | 5 |
+| `customer_voice` | Reviews, success stories, sentiment, pain points, ICP | 5 |
+| `global_benchmark` | Comparable companies in other markets, each profiled via nested research — cost varies a lot with how many analogs get found | 6 |
+| `competitive` | Competitors, competitive landscape — the most expensive tool by a wide margin, since profiling each competitor runs a full nested research pass | 18 |
 | `whoami` | Who you're authenticated as, plus the credit cost table | 0 |
 
 Costs are set from measured median LLM/tool spend per agent across real
-research runs, not flat guesses — `competitive` costs what it does because
-profiling each competitor genuinely re-runs identity/product/people/etc.
-research against that competitor.
+research runs, including the identity (and, where relevant, product)
+resolution every standalone call re-runs from scratch — `competitive` costs
+what it does because profiling each competitor genuinely re-runs
+identity/product/people/etc. research against that competitor.
 
 `market` is the only tool that works with no company at all — pass just
 `industry` (optionally `geography`) for an industry-wide view.
